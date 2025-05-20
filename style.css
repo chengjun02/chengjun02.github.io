@@ -82,6 +82,8 @@ footer {
   transform: translateY(-2px);
 }
 
+#Media
+
 .media-wrapper {
   display: flex;
   justify-content: center;
@@ -112,6 +114,7 @@ footer {
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
 }
 
+#headers
 .site-header {
   background: #19243f;
   color: #fff;
