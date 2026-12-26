@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Scan-N-Plan Robotic Toolpath Generation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Scan-N-Plan Robotic Toolpath Generation</h1>
+    <p class="subtitle">Research Engineer Intern, A*STAR ARTC (May 2025 – Oct 2025)</p>
+    <a href="index.html" class="back-button">← Back to Portfolio</a>
+  </header>
+
+  <main>
+    <section>
+      <h2>Project Overview</h2>
+      <p>
+        Scan-N-Plan is an open-source ROS-Industrial package that lets a robot arm scan a part with a 3D camera, rebuild its surface as a mesh, and plan a toolpath over it for work such as grinding or polishing.
+        The robot does not need to be taught each point by hand.
+      </p>
+      <p>
+        During my internship, I set up the package in ROS2 and adapted its blending demo from a Motoman MH180 to an ABB IRB 1200 with a custom pen tool.
+      </p>
+      <div class="media-wrapper">
+        <figure>
+          <img src="images/proj5_toolpath.png" alt="Top view in RViz of the ABB robot, the table and a scanned part with a raster toolpath">
+          <figcaption>The adapted ABB workcell in RViz. The black outline on the scanned part is the area I selected, and the lines inside it are the generated toolpath.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>How It Works</h2>
+      <ol>
+        <li><strong>Scan:</strong> the robot moves the camera along a set trajectory over the part.</li>
+        <li><strong>Reconstruct:</strong> the depth data is combined into a 3D mesh.</li>
+        <li><strong>Select:</strong> the user draws a region on the mesh to process.</li>
+        <li><strong>Plan the toolpath:</strong> a raster pattern is generated over that region.</li>
+        <li><strong>Plan the motion:</strong> Tesseract works out robot motion that follows the toolpath while checking for collisions.</li>
+        <li><strong>Execute:</strong> the user approves the plan and the motion is run.</li>
+      </ol>
+      <p>A behavior tree runs these steps in order and reports whether each one succeeded or failed.</p>
+      <div class="media-wrapper">
+        <figure>
+          <img src="images/proj5_rviz_app.png" alt="Scan-N-Plan application in RViz with a Motoman robot on a table">
+          <figcaption>The Scan-N-Plan application running in RViz with the original Motoman HC10 demo.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>What I Did</h2>
+      <ul>
+        <li><strong>Changed the robot:</strong> replaced the Motoman model with the ABB IRB 1200, and updated the joint names in the launch, controller and scan trajectory files.</li>
+        <li><strong>Added a custom tool:</strong> created the pen tool model and set its tool centre point position and orientation.</li>
+        <li><strong>Defined the workcell:</strong> wrote a new SRDF file for the ABB robot, covering its planning group and collision rules, and set the table origin.</li>
+        <li><strong>Set up scanning and planning:</strong> edited the scan trajectory for the ABB robot, and worked with the planning time and Cartesian tolerance settings.</li>
+        <li><strong>Documented the work:</strong> wrote a setup guide covering the build steps, edited files, robot differences and common errors.</li>
+      </ul>
+      <div class="image-pair">
+        <figure>
+          <img src="images/proj5_motoman.png" alt="Motoman MH180 robot model in RViz">
+          <figcaption>Before: Motoman MH180</figcaption>
+        </figure>
+        <figure>
+          <img src="images/proj5_abb.png" alt="ABB IRB 1200 robot model in RViz">
+          <figcaption>After: ABB IRB 1200</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Problems I Worked Through</h2>
+      <ul>
+        <li><strong>Missing Motoman package:</strong> the robot support files were still in ROS 1, so only the HC10 support and resource packages were converted to ROS2 and built.</li>
+        <li><strong>Custom scans failing to load:</strong> scan files from outside the demo caused a reconstruction error. Converting the PLY file with a Python script made it readable in RViz.</li>
+        <li><strong>Motion planning failures:</strong> planning could fail for some selected regions. I used the behavior tree log and planner output to find which stage had failed.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Tools Used</h2>
+      <p>ROS2, ROS-Industrial, Tesseract, RViz, URDF/Xacro, SRDF, behavior trees, Python, Linux</p>
+      <p>
+        Based on the open-source
+        <a href="https://github.com/ros-industrial-consortium/scan_n_plan_workshop" target="_blank" rel="noopener">scan_n_plan_workshop</a> and
+        <a href="https://github.com/ros-industrial-consortium/snp_blending" target="_blank" rel="noopener">snp_blending</a>
+        projects by the ROS-Industrial Consortium.
+      </p>
+    </section>
+
+    <section>
+      <h2>Related Self-Study</h2>
+      <p>Alongside the project, I studied these topics on my own:</p>
+      <ul>
+        <li><strong>ROS-Industrial training:</strong> ROS2 workspaces, packages, nodes, topics and messages.</li>
+        <li><strong>Zivid 3D camera:</strong> infield correction and hand-eye calibration, for both a fixed camera and a camera mounted on the robot.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Cheng Jun. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

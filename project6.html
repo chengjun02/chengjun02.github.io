@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Compliant Gripper with Reinforcement Learning</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Compliant Gripper with Reinforcement Learning</h1>
+    <a href="index.html" class="back-button">← Back to Portfolio</a>
+  </header>
+
+  <main>
+    <section>
+      <h2>Project Overview</h2>
+      <p>
+        A simplified PyBullet simulation of a two-finger compliant gripper and a reinforcement learning controller for stable grasp force regulation using Proximal Policy Optimization (PPO).
+      </p>
+      <p>
+        The task is to control a planar two-finger gripper in simulation. The gripper must close around a small box object and maintain a stable grasp without applying excessive force.
+        The problem is formulated as a reinforcement learning task:
+      </p>
+      <ul>
+        <li><strong>State / observation:</strong> left finger position, right finger position, grip width, left contact force, right contact force</li>
+        <li><strong>Action:</strong> one continuous value in [-1, 1] that opens or closes both fingers symmetrically</li>
+        <li><strong>Reward:</strong> a two-phase reward that first encourages the gripper to close, then rewards contact stability, force balance, and force tracking around a target force</li>
+        <li><strong>Main algorithm:</strong> PPO from Stable-Baselines3</li>
+        <li><strong>Simulator:</strong> PyBullet</li>
+      </ul>
+      <p>Code: <a href="https://github.com/chengjun02/me5406_proj2" target="_blank" rel="noopener">me5406_proj2 on GitHub</a></p>
+    </section>
+
+    <section>
+      <h2>Demo Video</h2>
+      <div class="media-wrapper">
+        <figure>
+          <video controls width="100%">
+            <source src="videos/proj6_gripper.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <figcaption>The gripper in PyBullet, first without the RL model, then with the trained PPO model.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Reward Graph</h2>
+      <div class="media-wrapper">
+        <figure>
+          <img src="images/proj6_reward.png" alt="Reward at each step of a test run, rising to about 10 and staying there after about 900 steps">
+          <figcaption>Reward at each step while testing the trained PPO controller. It settles close to the maximum of 10 after about 900 steps, once the grasp is stable.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Cheng Jun. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
