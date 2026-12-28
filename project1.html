@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>EE4308 Project 1</title>
+  <title>Mobile Robot Navigator</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -16,22 +16,75 @@
   <main>
     <section>
       <h2>Project Overview</h2>
-      <p>This project involved creating a mobile robot system using Pure Pursuit controller, A* path planning with smoothing. The code was simulated in Rviz and implementated on a Turtlebot.</p>
+      <p>A path planner and motion controller that let a TurtleBot3 Burger drive itself to a goal while avoiding obstacles. My team of three built it in ROS2, tuned it in simulation, and then tested it on the real robot.</p>
+      <p>The planner finds a route on the map, a filter smooths it, and the controller works out the speed and steering needed to follow it.</p>
+      <div class="media-wrapper">
+        <figure>
+          <img src="images/turtlebot3_burger.jpg" alt="TurtleBot3 Burger robot" width="40%">
+          <figcaption>The TurtleBot3 Burger used in this project.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section>
-      <h2>Gallery</h2>
-      <div class="media-wrapper">
-        <img src="images/turtlebot3_burger.jpg" alt="TurtleBot Setup" width="40%">
-      </div>
-
-      <div class="media-wrapper">
-        <video controls width="100%">
-          <source src="videos/mobilerobot_demo.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
+      <h2>How It Works</h2>
+      <ol>
+        <li><strong>Map:</strong> walls and obstacles are marked on a grid, and cells close to them cost more to travel through.</li>
+        <li><strong>Plan:</strong> A* searches the grid for the lowest-cost route, using the straight-line distance to the goal to guide the search.</li>
+        <li><strong>Smooth:</strong> a Savitzky-Golay filter turns the sharp corners of the grid path into gradual curves.</li>
+        <li><strong>Follow:</strong> a regulated pure pursuit controller steers towards a point a short distance ahead on the path.</li>
+      </ol>
+      <div class="image-pair">
+        <figure>
+          <img src="images/proj1_path_before.png" alt="Planned path with sharp corners">
+          <figcaption>Before smoothing</figcaption>
+        </figure>
+        <figure>
+          <img src="images/proj1_path_after.png" alt="Planned path with gradual curves">
+          <figcaption>After smoothing</figcaption>
+        </figure>
       </div>
     </section>
+
+    <section>
+      <h2>What We Improved</h2>
+      <p>The basic pure pursuit controller drives at a constant speed, so it swung wide on sharp turns and sometimes hit obstacles. We added these features:</p>
+      <ul>
+        <li><strong>Slowing on sharp turns:</strong> the robot reduces its forward speed and turns faster when the path curves tightly.</li>
+        <li><strong>Slowing near obstacles:</strong> the speed drops when the LiDAR detects something within 0.30 m.</li>
+        <li><strong>Changing lookahead distance:</strong> the robot looks further ahead when moving fast, and closer when moving slowly.</li>
+        <li><strong>Driving in reverse:</strong> the robot backs up when the path is behind it, instead of making a wide U-turn.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Results</h2>
+      <ul>
+        <li><strong>Real robot test:</strong> it reached all three goal positions and turned to the correct direction at each one.</li>
+        <li><strong>Reversing:</strong> a 2 m move to a point behind the robot took 10 seconds instead of 20.</li>
+        <li><strong>Real-world effects:</strong> dust made the wheels slip and gaps between floor tiles made the ground uneven. We cleaned the wheels with tape to improve their grip.</li>
+      </ul>
+      <div class="media-wrapper">
+        <figure>
+          <video controls width="100%">
+            <source src="videos/mobilerobot_demo.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <figcaption>The robot driving in the lab, with its map and planned path shown in RViz.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>What We Tried Next</h2>
+      <p>We also tested Theta*, a version of A* that allows straight lines at any angle. It gave straighter paths, but they became jagged once we added extra points for smoothing. With limited time to fix this, we kept A* for the final version.</p>
+    </section>
+
+    <section>
+      <h2>Tools Used</h2>
+      <p>ROS2, A*, Regulated Pure Pursuit, Savitzky-Golay filter, RViz, LiDAR, TurtleBot3</p>
+    </section>
+
   </main>
 
   <footer>

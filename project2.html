@@ -16,24 +16,53 @@
   <main>
     <section>
       <h2>Project Overview</h2>
-      <p>
-        This project simulated the behavior of an autonomous aerial drone using ROS2. I implemented distinct behavior logic for takeoff, cruising, and landing stages. 
-        A PID-based controller regulated the drone's flight speed, while an Extended Kalman Filter (EKF) fused data from GPS, IMU, and barometer sensors to estimate the drone's position.
-      </p>
+      <p>A simulated drone that takes off, flies between waypoints and lands by itself. My team of three programmed it in ROS2 and tested it in Gazebo.</p>
+      <p>The project covered three parts of autonomous flight: deciding what the drone should do next, controlling its speed, and estimating where it is from noisy sensor readings.</p>
+      <div class="media-wrapper">
+        <figure>
+          <img src="images/proj2_drone_obs.jpg" alt="Simulated drone flying above a building in Gazebo">
+          <figcaption>The drone flying above a building in the Gazebo simulation.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section>
-      <h2>Gallery</h2>
-      <div class = "media-wrapper">
-        <img src="images/proj2_quadcopter.jpg" alt="Drone Simulation Obstacles" width="60%">
-      </div>
-      <div class = "media-wrapper">
-      <video controls width="100%">
-        <source src="videos/proj2_dronesim.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
+      <h2>How It Works</h2>
+      <ol>
+        <li><strong>Behaviour:</strong> separate logic for takeoff, cruising and landing decides the next waypoint. The drone checks its distance to that waypoint as it flies.</li>
+        <li><strong>Control:</strong> a PID-based controller adjusts the drone's speed to reduce the distance to its target.</li>
+        <li><strong>Estimation:</strong> an Extended Kalman Filter (EKF) combines sensor readings into one estimate of the drone's position.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Estimating Position</h2>
+      <p>No single sensor is reliable enough on its own. GPS readings are noisy, for example, while estimates based only on motion sensors drift over time. The EKF handles this in two repeating steps:</p>
+      <ol>
+        <li><strong>Predict:</strong> estimate where the drone should be now, based on how it was moving.</li>
+        <li><strong>Correct:</strong> adjust that estimate with new sensor readings, giving more weight to the more reliable ones.</li>
+      </ol>
+      <p>The sensors included GPS, an IMU and a barometer. Sonar measured the distance to whatever was directly below the drone. When the sonar and GPS heights differed too much, the program flagged a possible obstacle, such as a building under the drone.</p>
+    </section>
+
+    <section>
+      <h2>Demo</h2>
+      <div class="media-wrapper">
+        <figure>
+          <video controls width="100%">
+            <source src="videos/proj2_dronesim.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <figcaption>The drone's flight shown in RViz, with live position estimates and sensor readings on the left.</figcaption>
+        </figure>
       </div>
     </section>
+
+    <section>
+      <h2>Tools Used</h2>
+      <p>ROS2, Gazebo, RViz, PID control, Extended Kalman Filter</p>
+    </section>
+
   </main>
 
   <footer>

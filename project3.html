@@ -3,41 +3,91 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Kinova Arm Motion Planner</title>
+  <title>Robot Arm Motion Planner</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
   <header>
-    <h1>Kinova Arm Motion Planner</h1>
+    <h1>Robot Arm Motion Planner</h1>
     <a href="index.html" class="back-button">← Back to Portfolio</a>
   </header>
 
   <main>
     <section>
       <h2>Project Overview</h2>
-      <p>
-        In this project, I developed a trajectory planner for the Kinova robotic arm using the STOMP (Stochastic Trajectory Optimization for Motion Planning) algorithm. 
-        MATLAB and Simulink were used to design, simulate, and optimize the robot's arm movements, ensuring smooth and collision-free trajectories.
-      </p>
+      <p>A motion planner that moves a robot arm from one position to another while avoiding obstacles. My team of three built it in MATLAB using STOMP (Stochastic Trajectory Optimization for Motion Planning).</p>
+      <p>We first got the planner working on a Kinova Gen3 arm. We then moved it to a Universal Robots UR5e, added more obstacles, and made the arm keep its end-effector upright while moving.</p>
     </section>
 
     <section>
-      <h2>Gallery</h2>
-      <div class = "media-wrapper">
-      <video controls width="100%">
-        <source src="videos/proj3_robotarm.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
-      </div>
+      <h2>How It Works</h2>
+      <ol>
+        <li><strong>Start:</strong> begin with a simple path between the start and goal positions.</li>
+        <li><strong>Explore:</strong> create many random variations of that path.</li>
+        <li><strong>Score:</strong> give each one a cost. Getting too close to an obstacle costs more.</li>
+        <li><strong>Combine:</strong> blend the variations, giving the lower-cost ones more weight, and smooth the result.</li>
+        <li><strong>Repeat:</strong> continue until the path stops improving.</li>
+      </ol>
+      <p>To check for collisions, the arm is covered with virtual spheres and the workspace is divided into small cubes. The planner then checks how far each sphere is from the nearest obstacle.</p>
+    </section>
 
-      <div class = "media-wrapper">
-      <video controls width="100%">
-        <source src="videos/proj3_robotarm2.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
+    <section>
+      <h2>What We Did</h2>
+      <ul>
+        <li><strong>Completed the planner:</strong> filled in the main STOMP steps in the course's starter code, including sampling, scoring and updating the path.</li>
+        <li><strong>Changed the robot:</strong> moved from the Kinova Gen3 to the UR5e.</li>
+        <li><strong>Added obstacles:</strong> tested with several spheres and boxes, and with different start and goal positions.</li>
+        <li><strong>Kept the tool upright:</strong> added a cost that increases as the end-effector tilts, which is useful for tasks such as carrying an open container.</li>
+      </ul>
+      <div class="image-pair">
+        <figure>
+          <img src="images/proj3_tilted.png" alt="UR5e arm with a tilted end-effector">
+          <figcaption>Without the upright constraint</figcaption>
+        </figure>
+        <figure>
+          <img src="images/proj3_upright.png" alt="UR5e arm with its end-effector pointing straight down">
+          <figcaption>With the upright constraint</figcaption>
+        </figure>
       </div>
     </section>
+
+    <section>
+      <h2>Demo</h2>
+      <div class="media-wrapper">
+        <figure>
+          <video controls width="100%">
+            <source src="videos/proj3_robotarm.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <figcaption>The UR5e moving around several obstacles.</figcaption>
+        </figure>
+      </div>
+      <div class="media-wrapper">
+        <figure>
+          <video controls width="100%">
+            <source src="videos/proj3_robotarm2.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <figcaption>The same arm with a much larger obstacle in the workspace.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Results and Limitations</h2>
+      <ul>
+        <li><strong>Upright motion:</strong> with the added cost, the end-effector stayed vertical throughout the movement, although the arm took longer to reach the goal.</li>
+        <li><strong>Obstacle avoidance:</strong> the arm found its way around obstacles in our demos, but not in every setup. Some start and goal positions had to be adjusted.</li>
+        <li><strong>Possible improvement:</strong> use another planner, such as RRT, to find a better starting path for STOMP to refine.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Tools Used</h2>
+      <p>MATLAB, STOMP, Kinova Gen3, Universal Robots UR5e</p>
+    </section>
+
   </main>
 
   <footer>
